@@ -1,0 +1,256 @@
+id: afb25798-2564-4988-a3d0-e7b466a4c557
+name: breweries&mental distress
+project_id: faa81ad4-24d9-4dda-960d-c85e4cac05fd
+global_imports: []
+python_global_imports: ''
+r_global_imports: ''
+requirements: []
+linux_packages: []
+environment_variables: []
+is_public: true
+organization_id: b05d7e95-b93f-425c-a8ae-1d5dee6200c6
+layers:
+- blocks:
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Cleans and assembles city-level brewery analysis dataset by filtering
+      for valid adult population and brewery density, handling sentinel/implausible
+      values, computing per-capita rates, and trimming outliers to produce 24,883
+      cities for regression analysis.
+    height: 1000
+    id: 0d931515-2372-4042-a0df-db48632e24d5
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: assemble_dataset
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 6000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Cleans Open Brewery DB data to extract active US breweries, filter
+      by type (production/consumption), extract zip codes, and convert coordinates
+      to numeric format.
+    height: 1000
+    id: 202e7f34-1fa5-40a7-866e-399062f57345
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: clean_us_breweries
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 0
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: "Decomposes the brewery\u2013FMD association into presence (having\
+      \ \u22651 brewery) vs. intensity (density among brewery cities) margins using\
+      \ weighted least squares with HC3 robust SE. Tests whether the signal concentrates\
+      \ at presence, intensity, or both thresholds to assess association robustness."
+    height: 1000
+    id: 628383c6-65d2-42b2-95dc-d3d8285e6b0c
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: robustness_hurdle
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 10000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Aggregates U.S. brewery locations to city level, normalizes naming
+      conventions, consolidates metro/balance jurisdictions, and joins to PLACES dataset
+      for health metrics correlation analysis.
+    height: 1000
+    id: 836fea35-c8f4-4f9e-b64f-943fbefdd55b
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: brewery_agg
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: "Fits 6 weighted OLS regression models (M0\u2013M3, M_type, M1_pop)\
+      \ with HC3 robust standard errors using pure NumPy to examine brewery density's\
+      \ association with fatal motor-vehicle deaths. Models progress from unadjusted\
+      \ to fully covariate-adjusted, with M1_pop testing robustness to ratio confounding\
+      \ and urbanicity effects on the brewery coefficient."
+    height: 1000
+    id: 8460ca9d-7cdb-4489-97b9-63bf75134be4
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: regression_models
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Loads PLACES health data (27,529 locations across 49 states), pivots
+      mental health and binge drinking prevalence rates by location, merges with population
+      demographics, and creates a deduplicated base table with one row per geographic
+      place.
+    height: 1000
+    id: 9d57157a-2120-4305-9b0b-c80518c33288
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: places_base
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings:
+      compute_environment_type: 2
+      ephemeral_storage_gib: 20
+      size: medium
+    description: "Fetches ACS 5-year 2023 demographic and economic covariates (income,\
+      \ age, poverty, unemployment, race, education) from Census API for all US places,\
+      \ cleans sentinel/invalid values, derives rates, and joins to PLACES dataset\
+      \ on GEOID\u2014achieving 99.9% match rate."
+    height: 1000
+    id: a9e93e89-38dd-4e9e-80a7-55b68a40baa3
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: acs_covariates
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 4000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: "Generates a forest plot visualizing brewery and binge drinking coefficients\
+      \ across regression models (M0\u2013M3) with 95% HC3 confidence intervals, distinguishing\
+      \ significant vs. non-significant estimates."
+    height: 1000
+    id: d6e0478f-bd95-49f3-af00-b0173eafb8ca
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: forest_plot_brewery_binge
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 14000
+    y: 2500
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Generates a comprehensive written summary of regression analyses
+      examining the association between brewery density and mental health outcomes
+      across 23,000+ US cities, reporting model coefficients, statistical significance,
+      robustness checks, and causal caveats.
+    height: 1000
+    id: e9efd698-f537-4ff9-a84e-886f9459d9db
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: written_summary
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 14000
+    y: 3000
+  - auto_size: false
+    canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    compute_settings: null
+    description: Creates an added-variable (partial regression) scatter plot showing
+      the relationship between brewery density and mental distress after controlling
+      for demographic covariates. Displays weighted & unweighted OLS trend lines with
+      bootstrap confidence interval band, point size scaled by population, and color
+      indicating city size.
+    height: 1000
+    id: ea669d29-d6d7-43b3-9ad5-ec3a36cd3cdf
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    name: scatter_brewery_fmd
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 12000
+    y: 3000
+  canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+  edges:
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 24824fac-3d94-40c8-a011-cf2ac30677dd
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 9d57157a-2120-4305-9b0b-c80518c33288
+    target: 836fea35-c8f4-4f9e-b64f-943fbefdd55b
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 2d39db5a-c455-4351-bf2a-9d284c89f6c6
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 0d931515-2372-4042-a0df-db48632e24d5
+    target: 8460ca9d-7cdb-4489-97b9-63bf75134be4
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 44b02ee6-3c09-4420-a146-0302c94849ed
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 0d931515-2372-4042-a0df-db48632e24d5
+    target: 628383c6-65d2-42b2-95dc-d3d8285e6b0c
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 5f91f8db-5c10-4dc3-a1b2-6b441e026d54
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: d6e0478f-bd95-49f3-af00-b0173eafb8ca
+    target: e9efd698-f537-4ff9-a84e-886f9459d9db
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 6780c9fd-7f49-4568-8fd5-27bf5bb217d6
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 628383c6-65d2-42b2-95dc-d3d8285e6b0c
+    target: ea669d29-d6d7-43b3-9ad5-ec3a36cd3cdf
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: 85454162-6c5e-416a-9c2c-2441ff399be0
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 836fea35-c8f4-4f9e-b64f-943fbefdd55b
+    target: a9e93e89-38dd-4e9e-80a7-55b68a40baa3
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: b2c83364-ac38-4427-8f8e-d6ce493c192b
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: a9e93e89-38dd-4e9e-80a7-55b68a40baa3
+    target: 0d931515-2372-4042-a0df-db48632e24d5
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: bae03610-928c-42b7-a0c8-74f58b46010e
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 202e7f34-1fa5-40a7-866e-399062f57345
+    target: 836fea35-c8f4-4f9e-b64f-943fbefdd55b
+  - canvas_id: afb25798-2564-4988-a3d0-e7b466a4c557
+    id: facc88aa-a89b-4767-8e10-a06e00a8ac02
+    layer_id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+    source: 8460ca9d-7cdb-4489-97b9-63bf75134be4
+    target: d6e0478f-bd95-49f3-af00-b0173eafb8ca
+  id: 3061a224-12ec-4ae0-9a3f-72be626347b1
+  name: Development
+  type: 1
+assets: []
